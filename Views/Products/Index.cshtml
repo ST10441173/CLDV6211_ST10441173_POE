@@ -1,0 +1,17 @@
+﻿@model IEnumerable<CLDV6212_POE.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+<div class="container py-4">
+    <h2>Products</h2>
+    <a class="btn btn-primary" asp-action="Create">Add Product</a>
+    <table class="table mt-3">
+        <thead><tr><th>SKU</th><th>Title</th><th>Price</th><th>RowKey</th></tr></thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr><td>@p.Sku</td><td>@p.Title</td><td>@p.Price</td><td>@p.RowKey</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

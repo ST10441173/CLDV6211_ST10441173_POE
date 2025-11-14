@@ -1,0 +1,17 @@
+﻿@model List<string>
+@{
+    ViewData["Title"] = "Blobs";
+}
+<div class="container py-4">
+    <h2>Blobs (media)</h2>
+    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required />
+        <button class="btn btn-primary">Upload</button>
+    </form>
+    <div class="mt-3 d-flex flex-wrap gap-2">
+        @foreach (var u in Model)
+        {
+            <img src="@u" style="max-width:150px;border:1px solid #ddd;padding:2px;margin:4px" />
+        }
+    </div>
+</div>
